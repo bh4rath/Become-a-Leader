@@ -1,919 +1,1127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>66 Days of Leadership</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>66 Days of Leadership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=M+PLUS+1:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── CSS Variables ─────────────────────────────────────── */
+    :root {
+      --bg: #111013;
+      --bg2: #1e1b24;
+      --bg3: #2a2733;
+      --text: #EDE8DA;
+      --text2: #9a9488;
+      --accent: #5B8DEF;
+      --accent-dim: rgba(91,141,239,0.13);
+      --green: #7FB069;
+      --green-dim: rgba(127,176,105,0.13);
+      --border: rgba(255,255,255,0.07);
+      --sidebar-w: 230px;
+      --navbar-h: 60px;
+      --cream-bg: #F5EDDA;
+      --cream-text: #3D3425;
+    }
+    [data-theme="light"] {
+      --bg: #f7f6f2;
+      --bg2: #ffffff;
+      --bg3: #eeede9;
+      --text: #1a1917;
+      --text2: #6b6860;
+      --accent: #2d5cbf;
+      --accent-dim: rgba(45,92,191,0.1);
+      --green: #3d7a27;
+      --green-dim: rgba(61,122,39,0.1);
+      --border: rgba(0,0,0,0.08);
+    }
 
-  :root {
-    --bg: #111013;
-    --bg2: #1a181d;
-    --bg3: #221f26;
-    --text: #EDE8DA;
-    --text-muted: #9e99908c;
-    --text-dim: #7a756c;
-    --accent: #5B8DEF;
-    --accent-dim: rgba(91,141,239,0.15);
-    --accent-border: rgba(91,141,239,0.35);
-    --green: #7FB069;
-    --green-dim: rgba(127,176,105,0.15);
-    --green-border: rgba(127,176,105,0.3);
-    --border: rgba(237,232,218,0.08);
-    --radius: 10px;
-    --radius-sm: 6px;
-  }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { scroll-behavior: smooth; }
+    html, body {
+      height: 100%;
+      font-family: 'M PLUS 1', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
 
-  /* ── Layout ── */
-  #app { display: flex; flex-direction: column; min-height: 100vh; }
-
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(17,16,19,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 1.5rem;
-  }
-  .header-inner {
-    max-width: 860px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 60px; gap: 1rem;
-  }
-  .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .brand-name {
-    font-family: 'Fraunces', serif;
-    font-size: 1rem; font-weight: 600;
-    color: var(--text); letter-spacing: -0.01em; line-height: 1;
-    white-space: nowrap;
-  }
-  .brand-tagline { font-size: 0.68rem; color: var(--text-dim); line-height: 1; white-space: nowrap; }
-
-  nav { display: flex; gap: 0.25rem; flex-shrink: 0; }
-  nav button {
-    background: none; border: none; cursor: pointer;
-    color: var(--text-dim); font-family: 'Inter', sans-serif;
-    font-size: 0.82rem; font-weight: 500;
-    padding: 0.35rem 0.75rem; border-radius: var(--radius-sm);
-    transition: color 0.15s, background 0.15s;
-    white-space: nowrap;
-  }
-  nav button:hover { color: var(--text); background: var(--bg3); }
-  nav button.active { color: var(--accent); background: var(--accent-dim); }
-
-  main { flex: 1; }
-  .section { display: none; padding: 2.5rem 1.5rem 4rem; }
-  .section.active { display: block; }
-  .container { max-width: 720px; margin: 0 auto; }
-
-  /* ── Home ── */
-  .day-meta {
-    display: flex; align-items: center; gap: 0.75rem;
-    margin-bottom: 1.75rem; flex-wrap: wrap;
-  }
-  .district-badge {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: var(--accent-dim); color: var(--accent);
-    border: 1px solid var(--accent-border);
-    padding: 0.25rem 0.65rem; border-radius: 20px;
-  }
-  .day-number {
-    font-size: 0.78rem; color: var(--text-dim); font-weight: 500;
-  }
-  .sunday-badge {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: rgba(127,176,105,0.12); color: var(--green);
-    border: 1px solid var(--green-border);
-    padding: 0.25rem 0.65rem; border-radius: 20px;
-  }
-
-  .day-title {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    font-weight: 400; line-height: 1.2;
-    color: var(--text); margin-bottom: 2rem;
-    letter-spacing: -0.02em;
-  }
-
-  .lesson-section { margin-bottom: 2rem; }
-  .section-label {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 0.65rem;
-  }
-  .section-label.green { color: var(--green); }
-  .section-content {
-    color: var(--text);
-    font-size: 0.97rem;
-    line-height: 1.8;
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
-  .card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.4rem;
-  }
-  .card + .card { margin-top: 1rem; }
-
-  .task-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.4rem;
-    margin-bottom: 2rem;
-  }
-  .sunday-card {
-    background: var(--bg2);
-    border: 1px solid var(--green-border);
-    border-radius: var(--radius);
-    padding: 1.4rem;
-    margin-bottom: 2rem;
-  }
-
-  .further-link {
-    font-size: 0.9rem; color: var(--text-dim);
-    background: var(--bg2); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 0.9rem 1.1rem;
-    margin-bottom: 2rem;
-  }
-
-  .stretch-card {
-    background: linear-gradient(135deg, rgba(91,141,239,0.06) 0%, rgba(127,176,105,0.06) 100%);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.1rem 1.3rem;
-    margin-bottom: 2rem;
-  }
-  .stretch-label {
-    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--text-dim);
-    margin-bottom: 0.5rem;
-  }
-
-  /* ── Reflection form ── */
-  .reflection-block {
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-  }
-  .reflection-heading {
-    font-family: 'Fraunces', serif;
-    font-size: 1.1rem; font-weight: 400;
-    color: var(--text); margin-bottom: 0.5rem;
-  }
-  .reflection-hint { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 1rem; }
-  .reflection-existing {
-    background: var(--bg3); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem 1.2rem;
-    margin-bottom: 1rem;
-    font-size: 0.92rem; color: var(--text);
-    white-space: pre-wrap; line-height: 1.7;
-  }
-  .reflection-existing-label {
-    font-size: 0.68rem; color: var(--green); font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    margin-bottom: 0.4rem;
-  }
-
-  textarea {
-    width: 100%; min-height: 140px;
-    background: var(--bg2); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem;
-    color: var(--text); font-family: 'Inter', sans-serif;
-    font-size: 0.93rem; line-height: 1.7;
-    resize: vertical; transition: border-color 0.15s;
-    outline: none;
-  }
-  textarea:focus { border-color: var(--accent-border); }
-  textarea::placeholder { color: var(--text-dim); }
-
-  .submit-btn {
-    margin-top: 0.75rem;
-    background: var(--accent); color: #fff;
-    border: none; cursor: pointer;
-    font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600;
-    padding: 0.7rem 1.6rem; border-radius: var(--radius-sm);
-    transition: opacity 0.15s, transform 0.1s;
-    letter-spacing: 0.01em;
-  }
-  .submit-btn:hover { opacity: 0.88; }
-  .submit-btn:active { transform: scale(0.97); }
-
-  /* ── Teaser ── */
-  .teaser-block {
-    margin-top: 2rem;
-    opacity: 0; transform: translateY(8px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    pointer-events: none;
-  }
-  .teaser-block.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .teaser-inner {
-    background: linear-gradient(135deg, var(--bg2) 0%, #1e1b22 100%);
-    border: 1px solid var(--accent-border);
-    border-radius: var(--radius);
-    padding: 1.2rem 1.4rem;
-  }
-  .teaser-label {
-    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 0.45rem;
-  }
-  .teaser-text { font-size: 0.92rem; color: var(--text); font-style: italic; }
-
-  /* ── Coming soon ── */
-  .coming-soon {
-    text-align: center; padding: 4rem 1rem;
-  }
-  .coming-soon-icon {
-    font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4;
-  }
-  .coming-soon h3 {
-    font-family: 'Fraunces', serif; font-size: 1.3rem;
-    font-weight: 400; color: var(--text); margin-bottom: 0.6rem;
-  }
-  .coming-soon p { font-size: 0.9rem; color: var(--text-dim); max-width: 340px; margin: 0 auto; }
-
-  /* ── Locked / no-access state ── */
-  .locked-state {
-    text-align: center; padding: 4rem 1rem;
-  }
-  .locked-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.3; }
-  .locked-state h3 {
-    font-family: 'Fraunces', serif; font-size: 1.3rem;
-    font-weight: 400; color: var(--text-dim); margin-bottom: 0.5rem;
-  }
-  .locked-state p { font-size: 0.88rem; color: var(--text-dim); }
-
-  /* ── Progress grid ── */
-  .progress-header { margin-bottom: 2rem; }
-  .progress-header h2 {
-    font-family: 'Fraunces', serif; font-size: 1.5rem;
-    font-weight: 400; margin-bottom: 0.4rem;
-  }
-  .progress-stats { font-size: 0.85rem; color: var(--text-dim); }
-  .progress-stats span { color: var(--accent); font-weight: 600; }
-
-  .district-group { margin-bottom: 2.5rem; }
-  .district-label {
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--text-dim);
-    margin-bottom: 0.75rem;
-    display: flex; align-items: center; gap: 0.5rem;
-  }
-  .district-label::after {
-    content: ''; flex: 1; height: 1px; background: var(--border);
-  }
-
-  .day-grid {
-    display: flex; flex-wrap: wrap; gap: 6px;
-  }
-  .day-cell {
-    width: 36px; height: 36px;
-    border-radius: 6px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.7rem; font-weight: 600;
-    transition: transform 0.12s, opacity 0.12s;
-    position: relative; user-select: none;
-  }
-  .day-cell:hover { transform: scale(1.12); }
-  .day-cell.completed {
-    background: var(--green); color: #fff;
-  }
-  .day-cell.current {
-    background: transparent;
-    border: 2px solid var(--accent);
-    color: var(--accent);
-  }
-  .day-cell.locked {
-    background: var(--bg3); color: var(--text-dim);
-    cursor: default;
-  }
-  .day-cell.locked:hover { transform: none; }
-  .day-cell.sunday-completed { background: rgba(127,176,105,0.6); color: #fff; }
-  .day-cell.sunday-current {
-    background: transparent;
-    border: 2px solid var(--green);
-    color: var(--green);
-  }
-
-  .lock-icon { font-size: 0.6rem; opacity: 0.5; }
-  .day-cell-tip {
-    position: absolute; bottom: calc(100% + 8px); left: 50%;
-    transform: translateX(-50%);
-    background: #2a2730; color: var(--text);
-    font-size: 0.72rem; font-weight: 400;
-    padding: 0.3rem 0.6rem; border-radius: 4px;
-    white-space: nowrap; pointer-events: none;
-    opacity: 0; transition: opacity 0.15s;
-    z-index: 10; border: 1px solid var(--border);
-    max-width: 180px; white-space: normal; text-align: center;
-  }
-  .day-cell:hover .day-cell-tip { opacity: 1; }
-
-  /* ── Static sections ── */
-  .static-section-header { margin-bottom: 2rem; }
-  .static-section-header h2 {
-    font-family: 'Fraunces', serif; font-size: 1.5rem;
-    font-weight: 400; margin-bottom: 0.5rem;
-  }
-  .static-section-header p { color: var(--text-dim); font-size: 0.92rem; }
-
-  .placeholder-cards { display: flex; flex-direction: column; gap: 1rem; }
-  .placeholder-card {
-    background: var(--bg2); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.4rem;
-  }
-  .placeholder-card h3 {
-    font-family: 'Fraunces', serif; font-size: 1.05rem;
-    font-weight: 400; color: var(--text); margin-bottom: 0.4rem;
-  }
-  .placeholder-card p { font-size: 0.87rem; color: var(--text-dim); }
-  .placeholder-pill {
-    display: inline-block; font-size: 0.65rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    background: var(--bg3); color: var(--text-dim);
-    border-radius: 20px; padding: 0.2rem 0.55rem;
-    margin-bottom: 0.6rem;
-  }
-
-  /* ── Celebration micro-animation ── */
-  @keyframes pulseGlow {
-    0%   { box-shadow: 0 0 0 0 rgba(127,176,105,0.35); }
-    60%  { box-shadow: 0 0 0 12px rgba(127,176,105,0); }
-    100% { box-shadow: 0 0 0 0 rgba(127,176,105,0); }
-  }
-  .celebrate { animation: pulseGlow 0.8s ease-out; }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .fade-in-up { animation: fadeInUp 0.4s ease-out both; }
-
-  /* ── Loading state ── */
-  .loading {
-    display: flex; align-items: center; justify-content: center;
-    height: 60vh; color: var(--text-dim); font-size: 0.9rem;
-    gap: 0.75rem;
-  }
-  .spinner {
-    width: 18px; height: 18px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── Day navigation ── */
-  .day-nav {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 2.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .day-nav-btn {
-    background: var(--bg2); border: 1px solid var(--border);
-    color: var(--text-dim); font-family: 'Inter', sans-serif;
-    font-size: 0.8rem; font-weight: 500;
-    padding: 0.45rem 1rem; border-radius: var(--radius-sm);
-    cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
-    display: flex; align-items: center; gap: 0.4rem;
-  }
-  .day-nav-btn:hover:not(:disabled) {
-    color: var(--text); border-color: var(--accent-border); background: var(--accent-dim);
-  }
-  .day-nav-btn:disabled { opacity: 0.3; cursor: default; }
-  .day-nav-info { font-size: 0.8rem; color: var(--text-dim); text-align: center; }
-  .day-nav-info strong { color: var(--text); }
-
-  /* ── Divider ── */
-  .section-divider {
-    height: 1px; background: var(--border);
-    margin: 2rem 0;
-  }
-
-  /* ── Responsive ── */
-
-  /* Tablet: header stays single-row but tighten nav */
-  @media (max-width: 640px) {
-    header { padding: 0 1rem; }
-    nav button { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
-    .brand-tagline { display: none; }
-  }
-
-  /* Mobile: stack header into two rows (brand + nav) */
-  @media (max-width: 480px) {
-    header { padding: 0.6rem 1rem 0; }
-    .header-inner {
+    /* ── Navbar ────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--navbar-h);
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 300;
+      gap: 10px;
+    }
+    #hamburger {
+      width: 36px; height: 36px;
+      background: none; border: none;
+      cursor: pointer;
+      display: none;
       flex-direction: column;
-      align-items: stretch;
-      height: auto;
-      gap: 0;
+      align-items: center; justify-content: center; gap: 5px;
     }
-    .brand {
-      padding-bottom: 0.4rem;
+    #hamburger span {
+      display: block; width: 20px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: 0.25s;
     }
-    nav {
-      border-top: 1px solid var(--border);
-      padding: 0.3rem 0;
-      justify-content: space-around;
-    }
-    nav button {
+    .nb-brand {
+      font-family: 'Carter One', cursive;
+      font-size: 17px;
+      color: var(--accent);
       flex: 1;
-      text-align: center;
-      font-size: 0.74rem;
-      padding: 0.35rem 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .section { padding: 1.5rem 1rem 3rem; }
-    .day-title { font-size: 1.4rem; }
-    .day-cell { width: 32px; height: 32px; font-size: 0.65rem; }
-    .day-grid { gap: 5px; }
-    .day-cell-tip { display: none; }   /* no hover on touch */
-    .task-card, .card, .sunday-card { padding: 1rem 1.1rem; }
-    .reflection-block { padding-top: 1.5rem; margin-top: 2rem; }
-    .day-nav-btn { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
-  }
+    #themeBtn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    #themeBtn:hover { background: var(--accent-dim); }
 
-  /* Very small (320px) */
-  @media (max-width: 359px) {
-    .brand-name { font-size: 0.88rem; }
-    nav button { font-size: 0.7rem; padding: 0.3rem 0.15rem; }
-    .day-cell { width: 28px; height: 28px; font-size: 0.6rem; }
-    .day-grid { gap: 4px; }
-    .section { padding: 1.25rem 0.85rem 2.5rem; }
-  }
-</style>
+    /* ── Sidebar ───────────────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: var(--navbar-h); left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      z-index: 200;
+      transition: transform 0.28s ease;
+      overflow-y: auto;
+    }
+    .sb-top {
+      padding: 20px 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-label {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text2); margin-bottom: 3px;
+    }
+    .sb-title {
+      font-family: 'Carter One', cursive;
+      font-size: 15px; color: var(--text);
+    }
+    .sb-nav { flex: 1; padding: 6px 0; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      color: var(--text2);
+      font-size: 13px; font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .nav-item:hover { color: var(--text); background: var(--accent-dim); }
+    .nav-item.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-dim);
+    }
+    .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .sb-streak {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .sb-streak-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sb-streak-num {
+      font-family: 'Carter One', cursive;
+      font-size: 30px; color: var(--accent); line-height: 1.1;
+    }
+    .sb-streak-sub { font-size: 11px; color: var(--text2); }
+
+    /* ── Overlay ───────────────────────────────────────────── */
+    #overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 190;
+    }
+    #overlay.open { display: block; }
+
+    /* ── Main ──────────────────────────────────────────────── */
+    #main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--navbar-h);
+      min-height: calc(100vh - var(--navbar-h));
+      padding: 28px 32px 60px;
+    }
+
+    /* ── Pages ─────────────────────────────────────────────── */
+    .page { display: none; }
+    .page.show { display: block; animation: fadeUp 0.28s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-h1 {
+      font-family: 'Carter One', cursive;
+      font-size: 26px; color: var(--text); margin-bottom: 4px;
+    }
+    .page-sub {
+      font-size: 13px; color: var(--text2); margin-bottom: 24px;
+    }
+
+    /* ── Home page ─────────────────────────────────────────── */
+    .home-hero {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .home-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--accent); background: var(--accent-dim);
+      border-radius: 4px; padding: 3px 8px; margin-bottom: 10px;
+    }
+    .home-day-num {
+      font-size: 12px; color: var(--text2); font-weight: 600; margin-bottom: 3px;
+    }
+    .home-title {
+      font-family: 'Carter One', cursive;
+      font-size: 22px; color: var(--text); margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'M PLUS 1', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 10px 20px; border-radius: 8px;
+      border: none; cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .cta-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .cta-open { background: var(--accent); color: #fff; }
+    .cta-done { background: var(--green); color: #fff; }
+
+    /* ── Pill bar ──────────────────────────────────────────── */
+    .pill-bar-wrap {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .day-arrow {
+      flex-shrink: 0; width: 30px; height: 30px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text2); transition: all 0.15s;
+    }
+    .day-arrow:hover { color: var(--accent); border-color: var(--accent); }
+    .day-nav {
+      flex: 1; display: flex; gap: 7px;
+      overflow-x: auto; padding: 4px 2px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .day-nav::-webkit-scrollbar { height: 2px; }
+    .day-pill {
+      flex-shrink: 0; width: 50px;
+      background: var(--bg2);
+      border: 1.5px solid var(--border);
+      border-radius: 9px; padding: 6px 4px;
+      text-align: center; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .day-pill:hover:not(.locked) { border-color: var(--accent); }
+    .day-pill.current  { background: var(--accent); border-color: var(--accent); }
+    .day-pill.current .pill-label,
+    .day-pill.current .pill-num { color: #fff; }
+    .day-pill.done     { border-color: var(--green); }
+    .day-pill.done .pill-label,
+    .day-pill.done .pill-num { color: var(--green); }
+    .day-pill.locked   { opacity: 0.35; cursor: not-allowed; }
+    .pill-label {
+      font-size: 8px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--text2);
+    }
+    .pill-num {
+      font-family: 'Carter One', cursive;
+      font-size: 15px; color: var(--text); line-height: 1.1;
+    }
+
+    /* ── Progress page ─────────────────────────────────────── */
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Carter One', cursive;
+      font-size: 32px; color: var(--accent); line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 11px; color: var(--text2);
+      text-transform: uppercase; letter-spacing: 0.07em; margin-top: 4px;
+    }
+    .prog-bar-wrap {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-bottom: 24px;
+    }
+    .prog-bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--text2); margin-bottom: 10px;
+    }
+    .prog-bar-track {
+      height: 7px; background: var(--bg3); border-radius: 4px; overflow: hidden;
+    }
+    .prog-bar-fill {
+      height: 100%; background: var(--accent); border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .district-section { margin-bottom: 22px; }
+    .district-label {
+      font-family: 'Carter One', cursive;
+      font-size: 13px; color: var(--text2);
+      text-transform: uppercase; letter-spacing: 0.07em;
+      margin-bottom: 8px;
+    }
+    .day-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .dcircle {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .dcircle:hover:not(.locked-day) { transform: scale(1.12); }
+    .dcircle.done     { background: var(--green); color: #fff; }
+    .dcircle.today    { background: var(--accent); color: #fff; box-shadow: 0 0 0 3px var(--accent-dim); }
+    .dcircle.upcoming { background: transparent; border: 2px solid var(--border); color: var(--text2); }
+    .dcircle.locked-day {
+      background: transparent; border: 2px solid var(--border);
+      color: var(--text2); opacity: 0.3; cursor: default;
+    }
+
+    /* ── Reflections page ──────────────────────────────────── */
+    .ref-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 8px; overflow: hidden;
+    }
+    .ref-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 16px; cursor: pointer; user-select: none;
+    }
+    .ref-header:hover { background: var(--accent-dim); }
+    .ref-day-badge {
+      font-size: 10px; font-weight: 700; color: var(--accent);
+      background: var(--accent-dim); border-radius: 4px;
+      padding: 2px 7px; flex-shrink: 0;
+    }
+    .ref-title {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      flex: 1; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .ref-date  { font-size: 11px; color: var(--text2); flex-shrink: 0; }
+    .ref-chevron { color: var(--text2); transition: transform 0.2s; flex-shrink: 0; }
+    .ref-card.open .ref-chevron { transform: rotate(180deg); }
+    .ref-body { display: none; padding: 0 16px 16px; }
+    .ref-card.open .ref-body { display: block; }
+    .cream-card {
+      background: var(--cream-bg); color: var(--cream-text);
+      border-radius: 8px; padding: 16px 18px;
+      font-family: Georgia, serif; font-size: 14px; line-height: 1.75;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .cream-empty {
+      background: var(--cream-bg); color: var(--cream-text);
+      border-radius: 8px; padding: 13px 18px;
+      font-family: Georgia, serif; font-size: 13px; font-style: italic; opacity: 0.65;
+    }
+    .cream-date {
+      font-size: 11px; font-family: 'M PLUS 1', sans-serif;
+      color: var(--cream-text); opacity: 0.55; margin-bottom: 8px;
+    }
+
+    /* ── Placeholder cards ─────────────────────────────────── */
+    .placeholder-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 48px 24px; text-align: center;
+    }
+    .placeholder-card .ph-icon { font-size: 34px; margin-bottom: 12px; }
+    .placeholder-card h3 {
+      font-family: 'Carter One', cursive; font-size: 20px;
+      color: var(--text); margin-bottom: 8px;
+    }
+    .placeholder-card p {
+      font-size: 14px; color: var(--text2); line-height: 1.6;
+      max-width: 380px; margin: 0 auto;
+    }
+
+    /* ── Day Modal ─────────────────────────────────────────── */
+    #dayModal {
+      display: none;
+      position: fixed; inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      overflow-y: auto;
+    }
+    #dayModal.open { display: block; animation: fadeUp 0.22s ease; }
+    #dayModalBar {
+      position: sticky; top: 0;
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      padding: 0 14px; height: 54px;
+      display: flex; align-items: center; gap: 10px;
+      z-index: 10;
+    }
+    .modal-bar-info { flex: 1; min-width: 0; }
+    .modal-bar-day {
+      font-size: 10px; color: var(--text2); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .modal-bar-title {
+      font-family: 'Carter One', cursive;
+      font-size: 14px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .modal-nav-btn {
+      width: 32px; height: 32px;
+      background: var(--bg3); border: none; border-radius: 50%;
+      cursor: pointer; color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s; flex-shrink: 0;
+    }
+    .modal-nav-btn:hover { background: var(--accent-dim); color: var(--accent); }
+    .modal-nav-btn:disabled { opacity: 0.25; cursor: default; }
+    #modalClose {
+      width: 32px; height: 32px; border: none; background: none;
+      cursor: pointer; color: var(--text2); font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      transition: color 0.15s; flex-shrink: 0;
+    }
+    #modalClose:hover { color: var(--text); }
+    #dayModalContent {
+      max-width: 740px; margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    /* ── Day content ───────────────────────────────────────── */
+    .day-label-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .d-district-badge {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--accent); background: var(--accent-dim);
+      border-radius: 4px; padding: 3px 8px;
+    }
+    .d-day-label { font-size: 11px; color: var(--text2); font-weight: 600; }
+    .d-sunday-tag {
+      font-size: 10px; font-weight: 700;
+      color: var(--green); background: var(--green-dim);
+      border-radius: 4px; padding: 3px 8px;
+    }
+    .d-title {
+      font-family: 'Carter One', cursive;
+      font-size: 30px; color: var(--text);
+      line-height: 1.2; margin-bottom: 20px;
+    }
+    hr.div { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+    .c-section { margin-bottom: 22px; }
+    .c-heading {
+      font-family: 'Carter One', cursive;
+      font-size: 17px; color: var(--text); margin-bottom: 10px;
+    }
+    .c-body { color: var(--text); font-size: 15px; line-height: 1.78; }
+    .c-body p { margin-bottom: 12px; }
+    .c-body p:last-child { margin-bottom: 0; }
+    .task-box {
+      background: var(--bg2);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 18px; margin-bottom: 22px;
+    }
+    .task-box .c-heading { font-size: 15px; margin-bottom: 8px; }
+    .prompt-box {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 16px 18px; margin-bottom: 22px;
+    }
+    .prompt-box .c-heading { font-size: 15px; margin-bottom: 8px; }
+    .further-wrap { margin-bottom: 4px; }
+    .further-item {
+      display: flex; gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px; color: var(--text); align-items: flex-start;
+    }
+    .further-item:last-child { border-bottom: none; }
+    .further-arrow { color: var(--accent); flex-shrink: 0; font-weight: 700; }
+    .stretch-note {
+      background: var(--bg3); border-radius: 8px;
+      padding: 13px 16px; font-size: 14px; color: var(--text); margin-bottom: 22px;
+    }
+    .stretch-note strong { color: var(--accent); }
+
+    /* ── Reflection area in modal ──────────────────────────── */
+    .modal-reflect-section {
+      margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .modal-reflect-h {
+      font-family: 'Carter One', cursive;
+      font-size: 17px; color: var(--text); margin-bottom: 14px;
+    }
+    .reflected-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; color: var(--green);
+      background: var(--green-dim); border-radius: 4px; padding: 3px 8px;
+      margin-bottom: 12px;
+    }
+    .modal-textarea {
+      width: 100%; min-height: 110px;
+      background: var(--bg2); border: 1.5px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-family: 'M PLUS 1', sans-serif; font-size: 14px; line-height: 1.65;
+      padding: 12px 14px; resize: vertical; margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .modal-textarea:focus { outline: none; border-color: var(--accent); }
+    .modal-textarea::placeholder { color: var(--text2); }
+    .modal-submit-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'M PLUS 1', sans-serif; font-size: 13px; font-weight: 700;
+      padding: 10px 22px; border-radius: 8px;
+      border: none; cursor: pointer;
+      background: var(--accent); color: #fff;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .modal-submit-btn:hover { opacity: 0.86; transform: translateY(-1px); }
+    @keyframes celebrate { 0%,100%{transform:scale(1)} 40%{transform:scale(1.05)} }
+    .celebrate { animation: celebrate 0.45s ease; }
+
+    /* ── Teaser ────────────────────────────────────────────── */
+    .teaser-block {
+      display: none; margin-top: 26px;
+      background: var(--bg2);
+      border: 1px dashed var(--accent);
+      border-radius: 10px; padding: 18px;
+    }
+    .teaser-block.show { display: block; animation: fadeUp 0.4s ease; }
+    .teaser-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--accent); margin-bottom: 6px;
+    }
+    .teaser-text { font-size: 14px; color: var(--text); }
+
+    /* ── Coming soon ───────────────────────────────────────── */
+    .coming-soon { text-align: center; padding: 40px 20px; }
+    .coming-soon-icon { font-size: 36px; margin-bottom: 12px; }
+    .coming-soon h3 {
+      font-family: 'Carter One', cursive;
+      font-size: 18px; color: var(--text); margin-bottom: 8px;
+    }
+    .coming-soon p { font-size: 14px; color: var(--text2); max-width: 280px; margin: 0 auto; }
+
+    /* ── Bottom nav (mobile) ───────────────────────────────── */
+    #bottomNav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--bg2); border-top: 1px solid var(--border);
+      z-index: 300; height: 58px;
+    }
+    .bn-inner { display: flex; height: 100%; }
+    .bn-item {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      cursor: pointer; color: var(--text2);
+      font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      transition: color 0.15s; user-select: none;
+    }
+    .bn-item:hover { color: var(--text); }
+    .bn-item.active { color: var(--accent); }
+    .bn-item svg { width: 19px; height: 19px; }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #hamburger { display: flex; }
+      #main { margin-left: 0; padding: 18px 16px 72px; }
+      #bottomNav { display: block; }
+      .stat-grid { gap: 8px; }
+      .stat-card { padding: 12px 8px; }
+      .stat-num { font-size: 24px; }
+      .d-title { font-size: 22px; }
+      #dayModalContent { padding: 20px 16px 40px; }
+    }
+    @media (max-width: 420px) {
+      .modal-bar-title { display: none; }
+      .home-title { font-size: 19px; }
+    }
+  </style>
 </head>
 <body>
-<div id="app">
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-name">66 Days of Leadership</span>
-        <span class="brand-tagline">From contributor to leader — one daily byte at a time</span>
-      </div>
-      <nav>
-        <button class="active" data-section="home" onclick="switchSection('home')">Today</button>
-        <button data-section="progress" onclick="switchSection('progress')">Progress</button>
-        <button data-section="community" onclick="switchSection('community')">Community</button>
-        <button data-section="resources" onclick="switchSection('resources')">Resources</button>
-      </nav>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav id="navbar">
+  <button id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nb-brand">66 Days of Leadership</div>
+  <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<!-- ── Sidebar ─────────────────────────────────────────────── -->
+<aside id="sidebar">
+  <div class="sb-top">
+    <div class="sb-label">Cohort</div>
+    <div class="sb-title">66 Days of Leadership</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-item active" onclick="showPage('home')" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Today
     </div>
-  </header>
+    <div class="nav-item" onclick="showPage('progress')" data-page="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Progress
+    </div>
+    <div class="nav-item" onclick="showPage('reflections')" data-page="reflections">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Reflections
+    </div>
+    <div class="nav-item" onclick="showPage('community')" data-page="community">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Community
+    </div>
+    <div class="nav-item" onclick="showPage('resources')" data-page="resources">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Resources
+    </div>
+  </nav>
+  <div class="sb-streak">
+    <div class="sb-streak-label">Day Streak</div>
+    <div class="sb-streak-num" id="sbStreakNum">0</div>
+    <div class="sb-streak-sub">days completed</div>
+  </div>
+</aside>
 
-  <main>
-    <section id="home" class="section active">
-      <div class="container" id="home-content">
-        <div class="loading"><div class="spinner"></div> Loading your day…</div>
-      </div>
-    </section>
+<!-- ── Overlay ─────────────────────────────────────────────── -->
+<div id="overlay" onclick="closeSidebar()"></div>
 
-    <section id="progress" class="section">
-      <div class="container" id="progress-content">
-        <div class="loading"><div class="spinner"></div> Loading progress…</div>
-      </div>
-    </section>
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main id="main">
 
-    <section id="community" class="section">
-      <div class="container">
-        <div class="static-section-header">
-          <h2>Community</h2>
-          <p>Connect with others on the same 66-day journey.</p>
-        </div>
-        <div class="placeholder-cards">
-          <div class="placeholder-card">
-            <div class="placeholder-pill">Coming Soon</div>
-            <h3>Weekly Check-in Thread</h3>
-            <p>Every Sunday, a space to share your biggest insight from the week — no performance, just honest reflection. The quietest voices often carry the most weight.</p>
-          </div>
-          <div class="placeholder-card">
-            <div class="placeholder-pill">Coming Soon</div>
-            <h3>Accountability Partner</h3>
-            <p>Get matched with one other person on the program. Not a group — a pair. Two introverts holding each other to one daily action.</p>
-          </div>
-          <div class="placeholder-card">
-            <div class="placeholder-pill">Coming Soon</div>
-            <h3>Evidence File Gallery</h3>
-            <p>Share entries from your Day 2 Evidence File. Reading someone else's proof that they belong is surprisingly good medicine for your own impostor.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- Home -->
+  <div id="page-home" class="page show">
+    <h1 class="page-h1">Today's Assignment</h1>
+    <p class="page-sub" id="homeSubtitle">Loading your program…</p>
+    <div id="homeHero" class="home-hero"></div>
+    <div class="pill-bar-wrap">
+      <button class="day-arrow" onclick="scrollPills(-1)" aria-label="Scroll left">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="day-nav" id="dayNav"></div>
+      <button class="day-arrow" onclick="scrollPills(1)" aria-label="Scroll right">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
 
-    <section id="resources" class="section">
-      <div class="container">
-        <div class="static-section-header">
-          <h2>Resources</h2>
-          <p>Carefully chosen reading and watching — not a firehose, a short shelf.</p>
-        </div>
-        <div class="placeholder-cards">
-          <div class="placeholder-card">
-            <div class="placeholder-pill">Books</div>
-            <h3>The Short Shelf</h3>
-            <p>Quiet by Susan Cain · The Confidence Gap by Russ Harris · What Got You Here Won't Get You There by Marshall Goldsmith · The Manager's Path by Camille Fournier</p>
-          </div>
-          <div class="placeholder-card">
-            <div class="placeholder-pill">Articles &amp; Talks</div>
-            <h3>Essential Reads</h3>
-            <p>Mike Cannon-Brookes on impostor syndrome · Lara Hogan's resources for new managers · Will Larson's Irrational Exuberance on staff engineering &amp; leadership</p>
-          </div>
-          <div class="placeholder-card">
-            <div class="placeholder-pill">Templates</div>
-            <h3>Your Tools</h3>
-            <p>Contributor vs Leader columns template · Evidence File starter · Weekly reflection format · Outcome framing worksheet — available as each district unlocks.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <!-- Progress -->
+  <div id="page-progress" class="page">
+    <h1 class="page-h1">Progress</h1>
+    <p class="page-sub">Your 66-day journey at a glance.</p>
+    <div class="stat-grid" id="statGrid"></div>
+    <div id="progBarWrap" class="prog-bar-wrap"></div>
+    <div id="districtGrid"></div>
+  </div>
+
+  <!-- Reflections -->
+  <div id="page-reflections" class="page">
+    <h1 class="page-h1">Reflections</h1>
+    <p class="page-sub">Your submitted reflections, one day at a time.</p>
+    <div id="reflectionsList"></div>
+  </div>
+
+  <!-- Community -->
+  <div id="page-community" class="page">
+    <h1 class="page-h1">Community</h1>
+    <p class="page-sub">Connect with fellow leaders on the same journey.</p>
+    <div class="placeholder-card">
+      <div class="ph-icon">🤝</div>
+      <h3>Coming Soon</h3>
+      <p>Community features — peer check-ins, discussion threads, and group challenges — are on the roadmap.</p>
+    </div>
+  </div>
+
+  <!-- Resources -->
+  <div id="page-resources" class="page">
+    <h1 class="page-h1">Resources</h1>
+    <p class="page-sub">Curated reading, tools, and frameworks for the journey.</p>
+    <div class="placeholder-card">
+      <div class="ph-icon">📚</div>
+      <h3>Library Coming Soon</h3>
+      <p>A curated resource library aligned to each district — books, frameworks, and reference cards — is being assembled.</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Day Modal ───────────────────────────────────────────── -->
+<div id="dayModal">
+  <div id="dayModalBar">
+    <button class="modal-nav-btn" id="modalPrev" onclick="modalNav(-1)" aria-label="Previous day">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="modal-bar-info">
+      <div class="modal-bar-day" id="modalBarDay">Day 1 / 66</div>
+      <div class="modal-bar-title" id="modalBarTitle">—</div>
+    </div>
+    <button class="modal-nav-btn" id="modalNext" onclick="modalNav(1)" aria-label="Next day">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button id="modalClose" onclick="closeModal()" aria-label="Close">&#x2715;</button>
+  </div>
+  <div id="dayModalContent"></div>
 </div>
 
-<script>
-// ── State ──────────────────────────────────────────────────────
-const STORAGE_KEY = 'leadership66_progress';
-let data = null;
-let progress = loadProgress();
-let currentViewDay = null; // day number being viewed on Home
+<!-- ── Bottom Nav ──────────────────────────────────────────── -->
+<nav id="bottomNav">
+  <div class="bn-inner">
+    <div class="bn-item active" onclick="showPage('home')" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Today
+    </div>
+    <div class="bn-item" onclick="showPage('progress')" data-page="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Progress
+    </div>
+    <div class="bn-item" onclick="showPage('reflections')" data-page="reflections">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Notes
+    </div>
+    <div class="bn-item" onclick="showPage('community')" data-page="community">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      Community
+    </div>
+    <div class="bn-item" onclick="showPage('resources')" data-page="resources">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Resources
+    </div>
+  </div>
+</nav>
 
+<script>
+// ── State ──────────────────────────────────────────────────
+const STORAGE_KEY = 'leadership66_progress';
+let DATA = null;
+let progress = {};
+let modalDayNum = null;
+
+// ── Progress helpers ───────────────────────────────────────
 function loadProgress() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-  } catch { return {}; }
+  try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch (e) { progress = {}; }
 }
 function saveProgress() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 }
-
-// ── Data helpers ───────────────────────────────────────────────
-function getDay(n) { return data.days.find(d => d.day === n); }
-function getDistrict(id) { return data.meta.districts.find(d => d.id === id); }
-
-function isUnlocked(dayNum) {
-  if (dayNum === 1) return true;
-  return !!(progress[dayNum - 1] && progress[dayNum - 1].submitted);
-}
-function isCompleted(dayNum) {
-  return !!(progress[dayNum] && progress[dayNum].submitted);
-}
-function currentUnlockedDay() {
-  for (let i = data.meta.totalDays; i >= 1; i--) {
+function isCompleted(n) { return !!(progress[n] && progress[n].submitted); }
+function isUnlocked(n) { return n === 1 || isCompleted(n - 1); }
+function currentDay() {
+  if (!DATA) return 1;
+  for (let i = DATA.days.length; i >= 1; i--) {
     if (isUnlocked(i)) return i;
   }
   return 1;
 }
+function calcStreak() {
+  let streak = 0;
+  for (let i = 1; i <= DATA.days.length; i++) {
+    if (isCompleted(i)) streak++;
+    else break;
+  }
+  return streak;
+}
+function doneCount() {
+  if (!DATA) return 0;
+  return DATA.days.filter(d => isCompleted(d.day)).length;
+}
+function districtFor(dayNum) {
+  return DATA.meta.districts.find(d => dayNum >= d.days[0] && dayNum <= d.days[1]) || { name: 'District' };
+}
 
-// ── Navigation ────────────────────────────────────────────────
-function switchSection(name) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => {
-    b.classList.toggle('active', b.dataset.section === name);
+// ── Theme ──────────────────────────────────────────────────
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('l66-theme', t);
+}
+function toggleTheme() {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+// ── Sidebar ────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+// ── Page navigation ────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+  document.getElementById('page-' + name).classList.add('show');
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === name);
   });
-  document.getElementById(name).classList.add('active');
-  if (name === 'progress') renderProgress();
+  if (name === 'progress')    renderProgress();
+  if (name === 'reflections') renderReflections();
+  closeSidebar();
 }
 
-// ── Home rendering ────────────────────────────────────────────
-function renderHome(dayNum) {
-  currentViewDay = dayNum;
-  const day = getDay(dayNum);
-  const district = getDistrict(day.district);
-  const unlocked = isUnlocked(dayNum);
-  const completed = isCompleted(dayNum);
-  const savedReflection = progress[dayNum]?.reflection || '';
-  const container = document.getElementById('home-content');
+// ── Home ───────────────────────────────────────────────────
+function renderHome() {
+  const today = currentDay();
+  const d = DATA.days.find(x => x.day === today);
+  const done = isCompleted(today);
+  const district = districtFor(today);
 
-  if (!unlocked) {
-    container.innerHTML = `
-      <div class="locked-state">
-        <div class="locked-icon">🔒</div>
-        <h3>Day ${dayNum} is locked</h3>
-        <p>Complete Day ${dayNum - 1}'s reflection to unlock this day.</p>
-      </div>`;
-    return;
-  }
+  document.getElementById('homeSubtitle').textContent =
+    'Day ' + today + ' of ' + DATA.meta.totalDays + '  ·  ' + DATA.meta.tagline;
 
-  let html = '';
+  const btnLabel = done ? '✓ Review Lesson' : 'Open Assignment →';
+  const btnCls   = done ? 'cta-done' : 'cta-open';
 
-  // Day nav
-  const canPrev = dayNum > 1 && isUnlocked(dayNum - 1);
-  const canNext = dayNum < data.meta.totalDays && isUnlocked(dayNum + 1);
-  const highestUnlocked = currentUnlockedDay();
-  const isToday = dayNum === highestUnlocked;
+  document.getElementById('homeHero').innerHTML =
+    '<div class="home-badge">' + esc(district.name) + '</div>' +
+    '<div class="home-day-num">Day ' + today + '</div>' +
+    '<div class="home-title">' + (d.written ? esc(d.title) : 'Content Coming Soon') + '</div>' +
+    '<button class="cta-btn ' + btnCls + '" onclick="openModal(' + today + ')">' + btnLabel + '</button>';
 
-  html += `
-    <div class="day-nav">
-      <button class="day-nav-btn" onclick="renderHome(${dayNum - 1})" ${!canPrev ? 'disabled' : ''}>
-        ← Prev
-      </button>
-      <div class="day-nav-info">
-        ${isToday ? '<strong>Today</strong>' : `<span>Day ${dayNum}</span>`}
-        <br><span style="font-size:0.72rem;color:var(--text-dim)">of ${data.meta.totalDays}</span>
-      </div>
-      <button class="day-nav-btn" onclick="renderHome(${dayNum + 1})" ${!canNext ? 'disabled' : ''}>
-        Next →
-      </button>
-    </div>`;
-
-  // Meta badges
-  html += `<div class="day-meta">
-    <span class="district-badge">District ${day.district} · ${district.name}</span>
-    <span class="day-number">Day ${day.day}</span>
-    ${day.sunday ? '<span class="sunday-badge">Rest Day</span>' : ''}
-  </div>`;
-
-  // Title
-  const title = day.title || `Day ${day.day}`;
-  html += `<h1 class="day-title">${esc(title)}</h1>`;
-
-  // Stub state
-  if (!day.written) {
-    html += `
-      <div class="coming-soon">
-        <div class="coming-soon-icon">✍️</div>
-        <h3>Content coming soon</h3>
-        <p>Day ${day.day}'s lesson is being written. Check back soon — you've earned the unlock.</p>
-      </div>`;
-    // Still render reflection block so they can journal
-    html += reflectionHTML(dayNum, day, completed, savedReflection, '');
-    container.innerHTML = html;
-    attachReflectionListener(dayNum, day);
-    if (completed) revealTeaser(dayNum, day);
-    return;
-  }
-
-  // Sunday layout
-  if (day.sunday) {
-    if (day.idea) {
-      html += `<div class="lesson-section sunday-card">
-        <div class="section-label green">This Week</div>
-        <div class="section-content">${esc(day.idea)}</div>
-      </div>`;
-    }
-    if (day.task) {
-      html += `<div class="lesson-section">
-        <div class="section-label">Weekly Recap</div>
-        <div class="card"><div class="section-content">${esc(day.task)}</div></div>
-      </div>`;
-    }
-    if (day.reflection) {
-      html += `<div class="lesson-section">
-        <div class="section-label green">Rest &amp; Community</div>
-        <div class="sunday-card"><div class="section-content">${esc(day.reflection)}</div></div>
-      </div>`;
-    }
-    html += reflectionHTML(dayNum, day, completed, savedReflection, day.teaser);
-    container.innerHTML = html;
-    attachReflectionListener(dayNum, day);
-    if (completed) revealTeaser(dayNum, day);
-    return;
-  }
-
-  // Regular day layout
-  if (day.idea) {
-    html += `<div class="lesson-section">
-      <div class="section-label">The Idea</div>
-      <div class="section-content">${esc(day.idea)}</div>
-    </div>`;
-  }
-
-  if (day.why) {
-    html += `<div class="section-divider"></div>
-    <div class="lesson-section">
-      <div class="section-label">Why It Matters</div>
-      <div class="section-content">${esc(day.why)}</div>
-    </div>`;
-  }
-
-  if (day.task) {
-    html += `<div class="section-divider"></div>
-    <div class="lesson-section">
-      <div class="section-label">Today's Build</div>
-      <div class="task-card"><div class="section-content">${esc(day.task)}</div></div>
-    </div>`;
-  }
-
-  if (day.reflection) {
-    html += `<div class="lesson-section">
-      <div class="section-label">Reflection Prompt</div>
-      <div class="card"><div class="section-content">${esc(day.reflection)}</div></div>
-    </div>`;
-  }
-
-  if (day.further) {
-    html += `<div class="further-link">
-      <span style="color:var(--accent);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:0.3rem;">Further Reading</span>
-      <span style="font-size:0.9rem;">${esc(day.further)}</span>
-    </div>`;
-  }
-
-  if (day.stretch) {
-    html += `<div class="stretch-card">
-      <div class="stretch-label">Stretch (optional)</div>
-      <div class="section-content" style="font-size:0.9rem;">${esc(day.stretch)}</div>
-    </div>`;
-  }
-
-  html += reflectionHTML(dayNum, day, completed, savedReflection, day.teaser);
-
-  container.innerHTML = html;
-  attachReflectionListener(dayNum, day);
-  if (completed) revealTeaser(dayNum, day);
+  document.getElementById('sbStreakNum').textContent = calcStreak();
+  renderPills();
 }
 
-function reflectionHTML(dayNum, day, completed, savedReflection, teaser) {
-  let html = `<div class="reflection-block">
-    <h3 class="reflection-heading">Your Reflection</h3>`;
+// ── Pill bar ───────────────────────────────────────────────
+function renderPills() {
+  var today = currentDay();
+  var nav = document.getElementById('dayNav');
+  nav.innerHTML = '';
+  DATA.days.forEach(function(d) {
+    var n = d.day;
+    var done = isCompleted(n);
+    var isCurrent = n === today;
+    var unlocked = isUnlocked(n);
+    var cls = 'day-pill';
+    if (done) cls += ' done';
+    else if (isCurrent) cls += ' current';
+    else if (!unlocked) cls += ' locked';
+    var pill = document.createElement('div');
+    pill.className = cls;
+    pill.innerHTML = '<div class="pill-label">DAY</div><div class="pill-num">' + n + '</div>';
+    if (unlocked) {
+      (function(num) { pill.addEventListener('click', function() { openModal(num); }); })(n);
+    }
+    nav.appendChild(pill);
+  });
+  var cur = nav.children[today - 1];
+  if (cur) setTimeout(function() { cur.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }, 80);
+}
+function scrollPills(dir) {
+  document.getElementById('dayNav').scrollBy({ left: dir * 220, behavior: 'smooth' });
+}
 
-  if (completed && savedReflection) {
-    html += `<div>
-      <div class="reflection-existing-label">Your reflection</div>
-      <div class="reflection-existing">${esc(savedReflection)}</div>
-    </div>
-    <textarea id="reflection-input" placeholder="Add more thoughts, or revise…" style="margin-top:0.5rem;">${esc(savedReflection)}</textarea>`;
+// ── Modal ──────────────────────────────────────────────────
+function openModal(n) {
+  modalDayNum = n;
+  renderModal(n);
+  document.getElementById('dayModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('dayModal').classList.remove('open');
+  document.body.style.overflow = '';
+  modalDayNum = null;
+}
+function modalNav(dir) {
+  if (!modalDayNum) return;
+  var next = modalDayNum + dir;
+  if (next < 1 || next > DATA.days.length || !isUnlocked(next)) return;
+  modalDayNum = next;
+  renderModal(next);
+  document.getElementById('dayModal').scrollTo(0, 0);
+}
+
+function renderModal(n) {
+  var d = DATA.days.find(function(x) { return x.day === n; });
+  var district = districtFor(n);
+  var done = isCompleted(n);
+
+  document.getElementById('modalBarDay').textContent = 'Day ' + n + ' / ' + DATA.days.length;
+  document.getElementById('modalBarTitle').textContent = d.written ? d.title : 'Content Coming Soon';
+  document.getElementById('modalPrev').disabled = n <= 1 || !isUnlocked(n - 1);
+  document.getElementById('modalNext').disabled = n >= DATA.days.length || !isUnlocked(n + 1);
+
+  var mc = document.getElementById('dayModalContent');
+
+  if (!d.written) {
+    mc.innerHTML =
+      buildLabelRow(district, n, d.sunday) +
+      '<div class="coming-soon">' +
+      '<div class="coming-soon-icon">🔒</div>' +
+      '<h3>Content Coming Soon</h3>' +
+      '<p>This day\'s lesson is being prepared. You can still submit a reflection to unlock the next day.</p>' +
+      '</div>' +
+      buildReflectSection(d, n, done);
+    revealTeaserIfDone(mc, done, n);
+    return;
+  }
+
+  if (d.sunday) {
+    mc.innerHTML =
+      buildLabelRow(district, n, true) +
+      '<h1 class="d-title">' + esc(d.title) + '</h1>' +
+      '<hr class="div">' +
+      (d.idea       ? '<div class="c-section"><div class="c-heading">Weekly Recap</div><div class="c-body">' + md(d.idea) + '</div></div>' : '') +
+      (d.task       ? '<div class="prompt-box"><div class="c-heading">Weekly Reflection</div><div class="c-body">' + md(d.task) + '</div></div>' : '') +
+      (d.reflection ? '<div class="c-section"><div class="c-heading">Community &amp; Rest</div><div class="c-body">' + md(d.reflection) + '</div></div>' : '') +
+      buildReflectSection(d, n, done);
+    revealTeaserIfDone(mc, done, n);
+    return;
+  }
+
+  mc.innerHTML =
+    buildLabelRow(district, n, false) +
+    '<h1 class="d-title">' + esc(d.title) + '</h1>' +
+    '<hr class="div">' +
+    (d.idea       ? '<div class="c-section"><div class="c-heading">The Idea</div><div class="c-body">' + md(d.idea) + '</div></div>' : '') +
+    (d.why        ? '<div class="c-section"><div class="c-heading">Why It Matters</div><div class="c-body">' + md(d.why) + '</div></div>' : '') +
+    (d.task       ? '<div class="task-box"><div class="c-heading">Today\'s Build</div><div class="c-body">' + md(d.task) + '</div></div>' : '') +
+    (d.reflection ? '<div class="prompt-box"><div class="c-heading">Reflection Prompt</div><div class="c-body">' + md(d.reflection) + '</div></div>' : '') +
+    buildFurther(d.further) +
+    (d.stretch    ? '<div class="stretch-note"><strong>Stretch:</strong> ' + md(d.stretch) + '</div>' : '') +
+    buildReflectSection(d, n, done);
+
+  revealTeaserIfDone(mc, done, n);
+}
+
+function buildLabelRow(district, n, isSunday) {
+  return '<div class="day-label-row">' +
+    '<span class="d-district-badge">' + esc(district.name) + '</span>' +
+    '<span class="d-day-label">Day ' + n + '</span>' +
+    (isSunday ? '<span class="d-sunday-tag">Rest &amp; Review</span>' : '') +
+    '</div>';
+}
+
+function buildFurther(further) {
+  if (!further) return '';
+  var lines = further.split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+  if (!lines.length) return '';
+  return '<div class="c-section"><div class="c-heading">Further Reading</div><div class="further-wrap">' +
+    lines.map(function(l) {
+      return '<div class="further-item"><span class="further-arrow">→</span><span>' + esc(l) + '</span></div>';
+    }).join('') +
+    '</div></div>';
+}
+
+function buildReflectSection(d, n, done) {
+  var saved = progress[n] || {};
+  var inner = '';
+  if (done) {
+    inner = '<div class="reflected-badge">✓ Reflected</div>';
+    if (saved.text) {
+      inner += '<div class="cream-card"><div class="cream-date">' + esc(saved.date || '') + '</div>' + esc(saved.text) + '</div>';
+    } else {
+      inner += '<div class="cream-empty">You submitted this reflection.</div>';
+    }
   } else {
-    html += `<p class="reflection-hint">Write anything — a word, a sentence, a paragraph. There's no right answer.</p>
-    <textarea id="reflection-input" placeholder="What's landing for you today?"></textarea>`;
+    inner =
+      '<textarea class="modal-textarea" id="rta-' + n + '" placeholder="Write your reflection here… (or submit empty to continue)"></textarea>' +
+      '<button class="modal-submit-btn" id="rbtn-' + n + '" onclick="submitReflection(' + n + ')">Submit &amp; Continue</button>';
   }
 
-  html += `<button class="submit-btn" id="submit-btn" onclick="submitReflection(${dayNum})">
-    ${completed ? 'Update reflection' : 'Submit reflection →'}
-  </button>`;
-
-  // Teaser (hidden until submitted)
-  if (teaser) {
-    html += `<div class="teaser-block ${completed ? 'visible' : ''}" id="teaser-block">
-      <div class="teaser-inner">
-        <div class="teaser-label">Tomorrow</div>
-        <div class="teaser-text">${esc(teaser)}</div>
-      </div>
-    </div>`;
+  var teaserHtml = '';
+  if (d && d.teaser) {
+    teaserHtml =
+      '<div class="teaser-block" id="teaserBlock-' + n + '">' +
+      '<div class="teaser-label">Tomorrow\'s Teaser</div>' +
+      '<div class="teaser-text">' + esc(d.teaser) + '</div>' +
+      '</div>';
   }
 
-  html += `</div>`;
-  return html;
+  return '<div class="modal-reflect-section">' +
+    '<h2 class="modal-reflect-h">Your Reflection</h2>' +
+    inner + teaserHtml +
+    '</div>';
 }
 
-function attachReflectionListener(dayNum, day) {
-  // nothing extra needed — onclick is inline
+function revealTeaserIfDone(container, done, n) {
+  if (!done) return;
+  var tb = container.querySelector('#teaserBlock-' + n);
+  if (tb) setTimeout(function() { tb.classList.add('show'); }, 60);
 }
 
-function submitReflection(dayNum) {
-  const input = document.getElementById('reflection-input');
-  const text = (input?.value || '').trim();
-
-  const wasCompleted = isCompleted(dayNum);
-  progress[dayNum] = { submitted: true, reflection: text };
+function submitReflection(n) {
+  var ta = document.getElementById('rta-' + n);
+  var text = ta ? ta.value.trim() : '';
+  var date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  progress[n] = { submitted: true, text: text, date: date };
   saveProgress();
 
-  // Celebrate on first submission
-  const btn = document.getElementById('submit-btn');
-  if (!wasCompleted && btn) {
+  var btn = document.getElementById('rbtn-' + n);
+  if (btn) {
     btn.classList.add('celebrate');
-    setTimeout(() => btn.classList.remove('celebrate'), 900);
+    setTimeout(function() { btn.classList.remove('celebrate'); }, 600);
   }
 
-  // Reveal teaser
-  const teaserBlock = document.getElementById('teaser-block');
-  if (teaserBlock && !teaserBlock.classList.contains('visible')) {
-    setTimeout(() => teaserBlock.classList.add('visible'), 200);
-  }
+  renderModal(n);
 
-  btn.textContent = 'Reflection saved ✓';
-  btn.style.background = 'var(--green)';
-  setTimeout(() => {
-    btn.textContent = 'Update reflection';
-    btn.style.background = '';
-  }, 2000);
+  var tb = document.getElementById('teaserBlock-' + n);
+  if (tb) setTimeout(function() { tb.classList.add('show'); }, 80);
 
-  // Update existing reflection display
-  const existingEl = document.querySelector('.reflection-existing');
-  if (existingEl) {
-    existingEl.textContent = text;
-  } else {
-    // Re-render just the label area gracefully
-    const hint = document.querySelector('.reflection-hint');
-    if (hint) {
-      const wrapper = document.createElement('div');
-      wrapper.innerHTML = `<div class="reflection-existing-label fade-in-up">Your reflection</div>
-        <div class="reflection-existing fade-in-up">${esc(text)}</div>`;
-      hint.replaceWith(wrapper);
-    }
-  }
+  renderPills();
+  renderHome();
 }
 
-function revealTeaser(dayNum, day) {
-  // teaser already visible via class — no-op needed here, handled in HTML
-}
-
-// ── Progress rendering ─────────────────────────────────────────
+// ── Progress page ──────────────────────────────────────────
 function renderProgress() {
-  const container = document.getElementById('progress-content');
-  const highest = currentUnlockedDay();
-  const completedCount = data.days.filter(d => isCompleted(d.day)).length;
+  var total  = DATA.meta.totalDays;
+  var done   = doneCount();
+  var streak = calcStreak();
+  var pct    = Math.round((done / total) * 100);
 
-  let html = `<div class="progress-header">
-    <h2>Your Progress</h2>
-    <p class="progress-stats"><span>${completedCount}</span> of ${data.meta.totalDays} days completed · District ${getDay(highest).district} of ${data.meta.districts.length}</p>
-  </div>`;
+  document.getElementById('statGrid').innerHTML =
+    '<div class="stat-card"><div class="stat-num">' + streak + '</div><div class="stat-label">Streak</div></div>' +
+    '<div class="stat-card"><div class="stat-num">' + done + '</div><div class="stat-label">Done</div></div>' +
+    '<div class="stat-card"><div class="stat-num">' + pct + '%</div><div class="stat-label">Complete</div></div>';
 
-  for (const district of data.meta.districts) {
-    const [start, end] = district.days;
-    html += `<div class="district-group">
-      <div class="district-label">District ${district.id} · ${district.name}</div>
-      <div class="day-grid">`;
+  document.getElementById('progBarWrap').innerHTML =
+    '<div class="prog-bar-label"><span>Overall Progress</span><span>' + done + ' / ' + total + ' days</span></div>' +
+    '<div class="prog-bar-track"><div class="prog-bar-fill" style="width:' + pct + '%"></div></div>';
 
-    for (let n = start; n <= end; n++) {
-      const day = getDay(n);
-      const completed = isCompleted(n);
-      const unlocked = isUnlocked(n);
-      const isCurrent = n === highest && !completed;
-
-      let cls = 'day-cell';
-      let content = String(n);
-
-      if (completed) {
-        cls += day.sunday ? ' sunday-completed' : ' completed';
-        content = '✓';
-      } else if (isCurrent) {
-        cls += day.sunday ? ' sunday-current' : ' current';
-      } else {
-        cls += ' locked';
-        content = `<span class="lock-icon">🔒</span>`;
-      }
-
-      const tipText = completed ? (day.title || `Day ${n}`) :
-                      (unlocked ? (day.title || `Day ${n}`) : `Locked`);
-
-      html += `<div class="${cls}" onclick="goToDay(${n})">
-        ${content}
-        <span class="day-cell-tip">${esc(tipText)}</span>
-      </div>`;
-    }
-
-    html += `</div></div>`;
-  }
-
-  container.innerHTML = html;
+  var today = currentDay();
+  var html = '';
+  DATA.meta.districts.forEach(function(dist) {
+    var days = DATA.days.filter(function(d) { return d.day >= dist.days[0] && d.day <= dist.days[1]; });
+    var circles = days.map(function(d) {
+      var n2 = d.day;
+      var d2 = isCompleted(n2);
+      var t2 = n2 === today;
+      var u2 = isUnlocked(n2);
+      var cls = 'dcircle ';
+      if (d2) cls += 'done';
+      else if (t2) cls += 'today';
+      else if (u2) cls += 'upcoming';
+      else cls += 'locked-day';
+      var click = u2 ? 'onclick="openModal(' + n2 + ')"' : '';
+      return '<div class="' + cls + '" ' + click + ' title="Day ' + n2 + '">' + n2 + '</div>';
+    }).join('');
+    html += '<div class="district-section">' +
+      '<div class="district-label">' + esc(dist.name) + '</div>' +
+      '<div class="day-grid">' + circles + '</div>' +
+      '</div>';
+  });
+  document.getElementById('districtGrid').innerHTML = html;
 }
 
-function goToDay(n) {
-  if (!isUnlocked(n)) return;
-  switchSection('home');
-  renderHome(n);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// ── Utility ────────────────────────────────────────────────────
-function esc(str) {
-  if (!str) return '';
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-// ── Bootstrap ──────────────────────────────────────────────────
-async function init() {
-  try {
-    const res = await fetch('data.json');
-    if (!res.ok) throw new Error('fetch failed');
-    data = await res.json();
-  } catch (e) {
-    document.getElementById('home-content').innerHTML = `
-      <div class="coming-soon">
-        <div class="coming-soon-icon">⚠️</div>
-        <h3>Couldn't load data.json</h3>
-        <p>Open this file via a local server (e.g. <code>python3 -m http.server</code>) rather than directly from the filesystem, then reload.</p>
-      </div>`;
+// ── Reflections page ───────────────────────────────────────
+function renderReflections() {
+  var submitted = DATA.days.filter(function(d) { return isCompleted(d.day); }).slice().reverse();
+  var container = document.getElementById('reflectionsList');
+  if (!submitted.length) {
+    container.innerHTML =
+      '<div class="placeholder-card">' +
+      '<div class="ph-icon">📝</div>' +
+      '<h3>No Reflections Yet</h3>' +
+      '<p>Submit your first reflection to see it here.</p>' +
+      '</div>';
     return;
   }
+  container.innerHTML = submitted.map(function(d) {
+    var saved = progress[d.day] || {};
+    return '<div class="ref-card" id="rc-' + d.day + '">' +
+      '<div class="ref-header" onclick="toggleRef(' + d.day + ')">' +
+      '<span class="ref-day-badge">Day ' + d.day + '</span>' +
+      '<span class="ref-title">' + (d.written ? esc(d.title) : 'Content Coming Soon') + '</span>' +
+      '<span class="ref-date">' + esc(saved.date || '') + '</span>' +
+      '<svg class="ref-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>' +
+      '</div>' +
+      '<div class="ref-body">' +
+      (saved.text
+        ? '<div class="cream-card"><div class="cream-date">' + esc(saved.date || '') + '</div>' + esc(saved.text) + '</div>'
+        : '<div class="cream-empty">No written reflection — submitted to unlock next day.</div>') +
+      '</div></div>';
+  }).join('');
+}
+function toggleRef(n) {
+  var card = document.getElementById('rc-' + n);
+  if (card) card.classList.toggle('open');
+}
 
-  const startDay = currentUnlockedDay();
-  renderHome(startDay);
+// ── Keyboard nav ───────────────────────────────────────────
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('dayModal').classList.contains('open')) return;
+  if (e.key === 'ArrowLeft')  modalNav(-1);
+  if (e.key === 'ArrowRight') modalNav(1);
+  if (e.key === 'Escape')     closeModal();
+});
+
+// ── Utils ──────────────────────────────────────────────────
+function esc(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+function md(s) {
+  if (!s) return '';
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .split(/\n\n+/)
+    .map(function(p) { return '<p>' + p.replace(/\n/g, '<br>') + '</p>'; })
+    .join('');
+}
+
+// ── Init ───────────────────────────────────────────────────
+async function init() {
+  applyTheme(localStorage.getItem('l66-theme') || 'dark');
+  try {
+    var r = await fetch('data.json');
+    if (!r.ok) throw new Error('fetch failed');
+    DATA = await r.json();
+  } catch (e) {
+    document.getElementById('homeHero').innerHTML =
+      '<p style="color:var(--text2);line-height:1.6">Could not load <code>data.json</code>.<br>' +
+      'Open via a local server: <code>python3 -m http.server</code></p>';
+    return;
+  }
+  loadProgress();
+  renderHome();
 }
 
 init();
