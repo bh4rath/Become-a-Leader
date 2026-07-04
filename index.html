@@ -783,11 +783,6 @@ function attachReflectionListener(dayNum, day) {
 function submitReflection(dayNum) {
   const input = document.getElementById('reflection-input');
   const text = (input?.value || '').trim();
-  if (!text) {
-    input.style.borderColor = 'rgba(239,91,91,0.5)';
-    setTimeout(() => input.style.borderColor = '', 1200);
-    return;
-  }
 
   const wasCompleted = isCompleted(dayNum);
   progress[dayNum] = { submitted: true, reflection: text };
