@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>66 Days of Leadership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #111013;
+    --bg2: #1a181d;
+    --bg3: #221f26;
+    --text: #EDE8DA;
+    --text-muted: #9e99908c;
+    --text-dim: #7a756c;
+    --accent: #5B8DEF;
+    --accent-dim: rgba(91,141,239,0.15);
+    --accent-border: rgba(91,141,239,0.35);
+    --green: #7FB069;
+    --green-dim: rgba(127,176,105,0.15);
+    --green-border: rgba(127,176,105,0.3);
+    --border: rgba(237,232,218,0.08);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Layout ── */
+  #app { display: flex; flex-direction: column; min-height: 100vh; }
+
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(17,16,19,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+  }
+  .header-inner {
+    max-width: 860px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px; gap: 1rem;
+  }
+  .brand { display: flex; flex-direction: column; gap: 1px; }
+  .brand-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--text); letter-spacing: -0.01em; line-height: 1;
+  }
+  .brand-tagline { font-size: 0.68rem; color: var(--text-dim); line-height: 1; }
+
+  nav { display: flex; gap: 0.25rem; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'Inter', sans-serif;
+    font-size: 0.82rem; font-weight: 500;
+    padding: 0.35rem 0.75rem; border-radius: var(--radius-sm);
+    transition: color 0.15s, background 0.15s;
+  }
+  nav button:hover { color: var(--text); background: var(--bg3); }
+  nav button.active { color: var(--accent); background: var(--accent-dim); }
+
+  main { flex: 1; }
+  .section { display: none; padding: 2.5rem 1.5rem 4rem; }
+  .section.active { display: block; }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* ── Home ── */
+  .day-meta {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.75rem; flex-wrap: wrap;
+  }
+  .district-badge {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--accent-dim); color: var(--accent);
+    border: 1px solid var(--accent-border);
+    padding: 0.25rem 0.65rem; border-radius: 20px;
+  }
+  .day-number {
+    font-size: 0.78rem; color: var(--text-dim); font-weight: 500;
+  }
+  .sunday-badge {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(127,176,105,0.12); color: var(--green);
+    border: 1px solid var(--green-border);
+    padding: 0.25rem 0.65rem; border-radius: 20px;
+  }
+
+  .day-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 400; line-height: 1.2;
+    color: var(--text); margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .lesson-section { margin-bottom: 2rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.65rem;
+  }
+  .section-label.green { color: var(--green); }
+  .section-content {
+    color: var(--text);
+    font-size: 0.97rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+  }
+  .card + .card { margin-top: 1rem; }
+
+  .task-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 2rem;
+  }
+  .sunday-card {
+    background: var(--bg2);
+    border: 1px solid var(--green-border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .further-link {
+    font-size: 0.9rem; color: var(--text-dim);
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 0.9rem 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .stretch-card {
+    background: linear-gradient(135deg, rgba(91,141,239,0.06) 0%, rgba(127,176,105,0.06) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 2rem;
+  }
+  .stretch-label {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── Reflection form ── */
+  .reflection-block {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .reflection-heading {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--text); margin-bottom: 0.5rem;
+  }
+  .reflection-hint { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 1rem; }
+  .reflection-existing {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 0.92rem; color: var(--text);
+    white-space: pre-wrap; line-height: 1.7;
+  }
+  .reflection-existing-label {
+    font-size: 0.68rem; color: var(--green); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  textarea {
+    width: 100%; min-height: 140px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem;
+    color: var(--text); font-family: 'Inter', sans-serif;
+    font-size: 0.93rem; line-height: 1.7;
+    resize: vertical; transition: border-color 0.15s;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent-border); }
+  textarea::placeholder { color: var(--text-dim); }
+
+  .submit-btn {
+    margin-top: 0.75rem;
+    background: var(--accent); color: #fff;
+    border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600;
+    padding: 0.7rem 1.6rem; border-radius: var(--radius-sm);
+    transition: opacity 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { opacity: 0.88; }
+  .submit-btn:active { transform: scale(0.97); }
+
+  /* ── Teaser ── */
+  .teaser-block {
+    margin-top: 2rem;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .teaser-block.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .teaser-inner {
+    background: linear-gradient(135deg, var(--bg2) 0%, #1e1b22 100%);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+  .teaser-label {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+  .teaser-text { font-size: 0.92rem; color: var(--text); font-style: italic; }
+
+  /* ── Coming soon ── */
+  .coming-soon {
+    text-align: center; padding: 4rem 1rem;
+  }
+  .coming-soon-icon {
+    font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4;
+  }
+  .coming-soon h3 {
+    font-family: 'Fraunces', serif; font-size: 1.3rem;
+    font-weight: 400; color: var(--text); margin-bottom: 0.6rem;
+  }
+  .coming-soon p { font-size: 0.9rem; color: var(--text-dim); max-width: 340px; margin: 0 auto; }
+
+  /* ── Locked / no-access state ── */
+  .locked-state {
+    text-align: center; padding: 4rem 1rem;
+  }
+  .locked-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.3; }
+  .locked-state h3 {
+    font-family: 'Fraunces', serif; font-size: 1.3rem;
+    font-weight: 400; color: var(--text-dim); margin-bottom: 0.5rem;
+  }
+  .locked-state p { font-size: 0.88rem; color: var(--text-dim); }
+
+  /* ── Progress grid ── */
+  .progress-header { margin-bottom: 2rem; }
+  .progress-header h2 {
+    font-family: 'Fraunces', serif; font-size: 1.5rem;
+    font-weight: 400; margin-bottom: 0.4rem;
+  }
+  .progress-stats { font-size: 0.85rem; color: var(--text-dim); }
+  .progress-stats span { color: var(--accent); font-weight: 600; }
+
+  .district-group { margin-bottom: 2.5rem; }
+  .district-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-dim);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .district-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .day-grid {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .day-cell {
+    width: 36px; height: 36px;
+    border-radius: 6px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 600;
+    transition: transform 0.12s, opacity 0.12s;
+    position: relative; user-select: none;
+  }
+  .day-cell:hover { transform: scale(1.12); }
+  .day-cell.completed {
+    background: var(--green); color: #fff;
+  }
+  .day-cell.current {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+  }
+  .day-cell.locked {
+    background: var(--bg3); color: var(--text-dim);
+    cursor: default;
+  }
+  .day-cell.locked:hover { transform: none; }
+  .day-cell.sunday-completed { background: rgba(127,176,105,0.6); color: #fff; }
+  .day-cell.sunday-current {
+    background: transparent;
+    border: 2px solid var(--green);
+    color: var(--green);
+  }
+
+  .lock-icon { font-size: 0.6rem; opacity: 0.5; }
+  .day-cell-tip {
+    position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%);
+    background: #2a2730; color: var(--text);
+    font-size: 0.72rem; font-weight: 400;
+    padding: 0.3rem 0.6rem; border-radius: 4px;
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.15s;
+    z-index: 10; border: 1px solid var(--border);
+    max-width: 180px; white-space: normal; text-align: center;
+  }
+  .day-cell:hover .day-cell-tip { opacity: 1; }
+
+  /* ── Static sections ── */
+  .static-section-header { margin-bottom: 2rem; }
+  .static-section-header h2 {
+    font-family: 'Fraunces', serif; font-size: 1.5rem;
+    font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .static-section-header p { color: var(--text-dim); font-size: 0.92rem; }
+
+  .placeholder-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .placeholder-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem;
+  }
+  .placeholder-card h3 {
+    font-family: 'Fraunces', serif; font-size: 1.05rem;
+    font-weight: 400; color: var(--text); margin-bottom: 0.4rem;
+  }
+  .placeholder-card p { font-size: 0.87rem; color: var(--text-dim); }
+  .placeholder-pill {
+    display: inline-block; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--bg3); color: var(--text-dim);
+    border-radius: 20px; padding: 0.2rem 0.55rem;
+    margin-bottom: 0.6rem;
+  }
+
+  /* ── Celebration micro-animation ── */
+  @keyframes pulseGlow {
+    0%   { box-shadow: 0 0 0 0 rgba(127,176,105,0.35); }
+    60%  { box-shadow: 0 0 0 12px rgba(127,176,105,0); }
+    100% { box-shadow: 0 0 0 0 rgba(127,176,105,0); }
+  }
+  .celebrate { animation: pulseGlow 0.8s ease-out; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up { animation: fadeInUp 0.4s ease-out both; }
+
+  /* ── Loading state ── */
+  .loading {
+    display: flex; align-items: center; justify-content: center;
+    height: 60vh; color: var(--text-dim); font-size: 0.9rem;
+    gap: 0.75rem;
+  }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Day navigation ── */
+  .day-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-nav-btn {
+    background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text-dim); font-family: 'Inter', sans-serif;
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.45rem 1rem; border-radius: var(--radius-sm);
+    cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .day-nav-btn:hover:not(:disabled) {
+    color: var(--text); border-color: var(--accent-border); background: var(--accent-dim);
+  }
+  .day-nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .day-nav-info { font-size: 0.8rem; color: var(--text-dim); text-align: center; }
+  .day-nav-info strong { color: var(--text); }
+
+  /* ── Divider ── */
+  .section-divider {
+    height: 1px; background: var(--border);
+    margin: 2rem 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .section { padding: 1.75rem 1rem 3rem; }
+    nav button { padding: 0.3rem 0.5rem; font-size: 0.78rem; }
+    .day-cell { width: 32px; height: 32px; font-size: 0.65rem; }
+    .day-title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-name">66 Days of Leadership</span>
+        <span class="brand-tagline">From contributor to leader — one daily byte at a time</span>
+      </div>
+      <nav>
+        <button class="active" data-section="home" onclick="switchSection('home')">Today</button>
+        <button data-section="progress" onclick="switchSection('progress')">Progress</button>
+        <button data-section="community" onclick="switchSection('community')">Community</button>
+        <button data-section="resources" onclick="switchSection('resources')">Resources</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="section active">
+      <div class="container" id="home-content">
+        <div class="loading"><div class="spinner"></div> Loading your day…</div>
+      </div>
+    </section>
+
+    <section id="progress" class="section">
+      <div class="container" id="progress-content">
+        <div class="loading"><div class="spinner"></div> Loading progress…</div>
+      </div>
+    </section>
+
+    <section id="community" class="section">
+      <div class="container">
+        <div class="static-section-header">
+          <h2>Community</h2>
+          <p>Connect with others on the same 66-day journey.</p>
+        </div>
+        <div class="placeholder-cards">
+          <div class="placeholder-card">
+            <div class="placeholder-pill">Coming Soon</div>
+            <h3>Weekly Check-in Thread</h3>
+            <p>Every Sunday, a space to share your biggest insight from the week — no performance, just honest reflection. The quietest voices often carry the most weight.</p>
+          </div>
+          <div class="placeholder-card">
+            <div class="placeholder-pill">Coming Soon</div>
+            <h3>Accountability Partner</h3>
+            <p>Get matched with one other person on the program. Not a group — a pair. Two introverts holding each other to one daily action.</p>
+          </div>
+          <div class="placeholder-card">
+            <div class="placeholder-pill">Coming Soon</div>
+            <h3>Evidence File Gallery</h3>
+            <p>Share entries from your Day 2 Evidence File. Reading someone else's proof that they belong is surprisingly good medicine for your own impostor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="section">
+      <div class="container">
+        <div class="static-section-header">
+          <h2>Resources</h2>
+          <p>Carefully chosen reading and watching — not a firehose, a short shelf.</p>
+        </div>
+        <div class="placeholder-cards">
+          <div class="placeholder-card">
+            <div class="placeholder-pill">Books</div>
+            <h3>The Short Shelf</h3>
+            <p>Quiet by Susan Cain · The Confidence Gap by Russ Harris · What Got You Here Won't Get You There by Marshall Goldsmith · The Manager's Path by Camille Fournier</p>
+          </div>
+          <div class="placeholder-card">
+            <div class="placeholder-pill">Articles &amp; Talks</div>
+            <h3>Essential Reads</h3>
+            <p>Mike Cannon-Brookes on impostor syndrome · Lara Hogan's resources for new managers · Will Larson's Irrational Exuberance on staff engineering &amp; leadership</p>
+          </div>
+          <div class="placeholder-card">
+            <div class="placeholder-pill">Templates</div>
+            <h3>Your Tools</h3>
+            <p>Contributor vs Leader columns template · Evidence File starter · Weekly reflection format · Outcome framing worksheet — available as each district unlocks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────
+const STORAGE_KEY = 'leadership66_progress';
+let data = null;
+let progress = loadProgress();
+let currentViewDay = null; // day number being viewed on Home
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+// ── Data helpers ───────────────────────────────────────────────
+function getDay(n) { return data.days.find(d => d.day === n); }
+function getDistrict(id) { return data.meta.districts.find(d => d.id === id); }
+
+function isUnlocked(dayNum) {
+  if (dayNum === 1) return true;
+  return !!(progress[dayNum - 1] && progress[dayNum - 1].submitted);
+}
+function isCompleted(dayNum) {
+  return !!(progress[dayNum] && progress[dayNum].submitted);
+}
+function currentUnlockedDay() {
+  for (let i = data.meta.totalDays; i >= 1; i--) {
+    if (isUnlocked(i)) return i;
+  }
+  return 1;
+}
+
+// ── Navigation ────────────────────────────────────────────────
+function switchSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.section === name);
+  });
+  document.getElementById(name).classList.add('active');
+  if (name === 'progress') renderProgress();
+}
+
+// ── Home rendering ────────────────────────────────────────────
+function renderHome(dayNum) {
+  currentViewDay = dayNum;
+  const day = getDay(dayNum);
+  const district = getDistrict(day.district);
+  const unlocked = isUnlocked(dayNum);
+  const completed = isCompleted(dayNum);
+  const savedReflection = progress[dayNum]?.reflection || '';
+  const container = document.getElementById('home-content');
+
+  if (!unlocked) {
+    container.innerHTML = `
+      <div class="locked-state">
+        <div class="locked-icon">🔒</div>
+        <h3>Day ${dayNum} is locked</h3>
+        <p>Complete Day ${dayNum - 1}'s reflection to unlock this day.</p>
+      </div>`;
+    return;
+  }
+
+  let html = '';
+
+  // Day nav
+  const canPrev = dayNum > 1 && isUnlocked(dayNum - 1);
+  const canNext = dayNum < data.meta.totalDays && isUnlocked(dayNum + 1);
+  const highestUnlocked = currentUnlockedDay();
+  const isToday = dayNum === highestUnlocked;
+
+  html += `
+    <div class="day-nav">
+      <button class="day-nav-btn" onclick="renderHome(${dayNum - 1})" ${!canPrev ? 'disabled' : ''}>
+        ← Prev
+      </button>
+      <div class="day-nav-info">
+        ${isToday ? '<strong>Today</strong>' : `<span>Day ${dayNum}</span>`}
+        <br><span style="font-size:0.72rem;color:var(--text-dim)">of ${data.meta.totalDays}</span>
+      </div>
+      <button class="day-nav-btn" onclick="renderHome(${dayNum + 1})" ${!canNext ? 'disabled' : ''}>
+        Next →
+      </button>
+    </div>`;
+
+  // Meta badges
+  html += `<div class="day-meta">
+    <span class="district-badge">District ${day.district} · ${district.name}</span>
+    <span class="day-number">Day ${day.day}</span>
+    ${day.sunday ? '<span class="sunday-badge">Rest Day</span>' : ''}
+  </div>`;
+
+  // Title
+  const title = day.title || `Day ${day.day}`;
+  html += `<h1 class="day-title">${esc(title)}</h1>`;
+
+  // Stub state
+  if (!day.written) {
+    html += `
+      <div class="coming-soon">
+        <div class="coming-soon-icon">✍️</div>
+        <h3>Content coming soon</h3>
+        <p>Day ${day.day}'s lesson is being written. Check back soon — you've earned the unlock.</p>
+      </div>`;
+    // Still render reflection block so they can journal
+    html += reflectionHTML(dayNum, day, completed, savedReflection, '');
+    container.innerHTML = html;
+    attachReflectionListener(dayNum, day);
+    if (completed) revealTeaser(dayNum, day);
+    return;
+  }
+
+  // Sunday layout
+  if (day.sunday) {
+    if (day.idea) {
+      html += `<div class="lesson-section sunday-card">
+        <div class="section-label green">This Week</div>
+        <div class="section-content">${esc(day.idea)}</div>
+      </div>`;
+    }
+    if (day.task) {
+      html += `<div class="lesson-section">
+        <div class="section-label">Weekly Recap</div>
+        <div class="card"><div class="section-content">${esc(day.task)}</div></div>
+      </div>`;
+    }
+    if (day.reflection) {
+      html += `<div class="lesson-section">
+        <div class="section-label green">Rest &amp; Community</div>
+        <div class="sunday-card"><div class="section-content">${esc(day.reflection)}</div></div>
+      </div>`;
+    }
+    html += reflectionHTML(dayNum, day, completed, savedReflection, day.teaser);
+    container.innerHTML = html;
+    attachReflectionListener(dayNum, day);
+    if (completed) revealTeaser(dayNum, day);
+    return;
+  }
+
+  // Regular day layout
+  if (day.idea) {
+    html += `<div class="lesson-section">
+      <div class="section-label">The Idea</div>
+      <div class="section-content">${esc(day.idea)}</div>
+    </div>`;
+  }
+
+  if (day.why) {
+    html += `<div class="section-divider"></div>
+    <div class="lesson-section">
+      <div class="section-label">Why It Matters</div>
+      <div class="section-content">${esc(day.why)}</div>
+    </div>`;
+  }
+
+  if (day.task) {
+    html += `<div class="section-divider"></div>
+    <div class="lesson-section">
+      <div class="section-label">Today's Build</div>
+      <div class="task-card"><div class="section-content">${esc(day.task)}</div></div>
+    </div>`;
+  }
+
+  if (day.reflection) {
+    html += `<div class="lesson-section">
+      <div class="section-label">Reflection Prompt</div>
+      <div class="card"><div class="section-content">${esc(day.reflection)}</div></div>
+    </div>`;
+  }
+
+  if (day.further) {
+    html += `<div class="further-link">
+      <span style="color:var(--accent);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:0.3rem;">Further Reading</span>
+      <span style="font-size:0.9rem;">${esc(day.further)}</span>
+    </div>`;
+  }
+
+  if (day.stretch) {
+    html += `<div class="stretch-card">
+      <div class="stretch-label">Stretch (optional)</div>
+      <div class="section-content" style="font-size:0.9rem;">${esc(day.stretch)}</div>
+    </div>`;
+  }
+
+  html += reflectionHTML(dayNum, day, completed, savedReflection, day.teaser);
+
+  container.innerHTML = html;
+  attachReflectionListener(dayNum, day);
+  if (completed) revealTeaser(dayNum, day);
+}
+
+function reflectionHTML(dayNum, day, completed, savedReflection, teaser) {
+  let html = `<div class="reflection-block">
+    <h3 class="reflection-heading">Your Reflection</h3>`;
+
+  if (completed && savedReflection) {
+    html += `<div>
+      <div class="reflection-existing-label">Your reflection</div>
+      <div class="reflection-existing">${esc(savedReflection)}</div>
+    </div>
+    <textarea id="reflection-input" placeholder="Add more thoughts, or revise…" style="margin-top:0.5rem;">${esc(savedReflection)}</textarea>`;
+  } else {
+    html += `<p class="reflection-hint">Write anything — a word, a sentence, a paragraph. There's no right answer.</p>
+    <textarea id="reflection-input" placeholder="What's landing for you today?"></textarea>`;
+  }
+
+  html += `<br><button class="submit-btn" id="submit-btn" onclick="submitReflection(${dayNum})">
+    ${completed ? 'Update reflection' : 'Submit reflection →'}
+  </button>`;
+
+  // Teaser (hidden until submitted)
+  if (teaser) {
+    html += `<div class="teaser-block ${completed ? 'visible' : ''}" id="teaser-block">
+      <div class="teaser-inner">
+        <div class="teaser-label">Tomorrow</div>
+        <div class="teaser-text">${esc(teaser)}</div>
+      </div>
+    </div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+function attachReflectionListener(dayNum, day) {
+  // nothing extra needed — onclick is inline
+}
+
+function submitReflection(dayNum) {
+  const input = document.getElementById('reflection-input');
+  const text = (input?.value || '').trim();
+  if (!text) {
+    input.style.borderColor = 'rgba(239,91,91,0.5)';
+    setTimeout(() => input.style.borderColor = '', 1200);
+    return;
+  }
+
+  const wasCompleted = isCompleted(dayNum);
+  progress[dayNum] = { submitted: true, reflection: text };
+  saveProgress();
+
+  // Celebrate on first submission
+  const btn = document.getElementById('submit-btn');
+  if (!wasCompleted && btn) {
+    btn.classList.add('celebrate');
+    setTimeout(() => btn.classList.remove('celebrate'), 900);
+  }
+
+  // Reveal teaser
+  const teaserBlock = document.getElementById('teaser-block');
+  if (teaserBlock && !teaserBlock.classList.contains('visible')) {
+    setTimeout(() => teaserBlock.classList.add('visible'), 200);
+  }
+
+  btn.textContent = 'Reflection saved ✓';
+  btn.style.background = 'var(--green)';
+  setTimeout(() => {
+    btn.textContent = 'Update reflection';
+    btn.style.background = '';
+  }, 2000);
+
+  // Update existing reflection display
+  const existingEl = document.querySelector('.reflection-existing');
+  if (existingEl) {
+    existingEl.textContent = text;
+  } else {
+    // Re-render just the label area gracefully
+    const hint = document.querySelector('.reflection-hint');
+    if (hint) {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = `<div class="reflection-existing-label fade-in-up">Your reflection</div>
+        <div class="reflection-existing fade-in-up">${esc(text)}</div>`;
+      hint.replaceWith(wrapper);
+    }
+  }
+}
+
+function revealTeaser(dayNum, day) {
+  // teaser already visible via class — no-op needed here, handled in HTML
+}
+
+// ── Progress rendering ─────────────────────────────────────────
+function renderProgress() {
+  const container = document.getElementById('progress-content');
+  const highest = currentUnlockedDay();
+  const completedCount = data.days.filter(d => isCompleted(d.day)).length;
+
+  let html = `<div class="progress-header">
+    <h2>Your Progress</h2>
+    <p class="progress-stats"><span>${completedCount}</span> of ${data.meta.totalDays} days completed · District ${getDay(highest).district} of ${data.meta.districts.length}</p>
+  </div>`;
+
+  for (const district of data.meta.districts) {
+    const [start, end] = district.days;
+    html += `<div class="district-group">
+      <div class="district-label">District ${district.id} · ${district.name}</div>
+      <div class="day-grid">`;
+
+    for (let n = start; n <= end; n++) {
+      const day = getDay(n);
+      const completed = isCompleted(n);
+      const unlocked = isUnlocked(n);
+      const isCurrent = n === highest && !completed;
+
+      let cls = 'day-cell';
+      let content = String(n);
+
+      if (completed) {
+        cls += day.sunday ? ' sunday-completed' : ' completed';
+        content = '✓';
+      } else if (isCurrent) {
+        cls += day.sunday ? ' sunday-current' : ' current';
+      } else {
+        cls += ' locked';
+        content = `<span class="lock-icon">🔒</span>`;
+      }
+
+      const tipText = completed ? (day.title || `Day ${n}`) :
+                      (unlocked ? (day.title || `Day ${n}`) : `Locked`);
+
+      html += `<div class="${cls}" onclick="goToDay(${n})">
+        ${content}
+        <span class="day-cell-tip">${esc(tipText)}</span>
+      </div>`;
+    }
+
+    html += `</div></div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function goToDay(n) {
+  if (!isUnlocked(n)) return;
+  switchSection('home');
+  renderHome(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Utility ────────────────────────────────────────────────────
+function esc(str) {
+  if (!str) return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ── Bootstrap ──────────────────────────────────────────────────
+async function init() {
+  try {
+    const res = await fetch('data.json');
+    if (!res.ok) throw new Error('fetch failed');
+    data = await res.json();
+  } catch (e) {
+    document.getElementById('home-content').innerHTML = `
+      <div class="coming-soon">
+        <div class="coming-soon-icon">⚠️</div>
+        <h3>Couldn't load data.json</h3>
+        <p>Open this file via a local server (e.g. <code>python3 -m http.server</code>) rather than directly from the filesystem, then reload.</p>
+      </div>`;
+    return;
+  }
+
+  const startDay = currentUnlockedDay();
+  renderHome(startDay);
+}
+
+init();
+</script>
+</body>
+</html>
