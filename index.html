@@ -37,6 +37,7 @@
     font-size: 16px;
     line-height: 1.7;
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   /* ── Layout ── */
@@ -54,21 +55,23 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 60px; gap: 1rem;
   }
-  .brand { display: flex; flex-direction: column; gap: 1px; }
+  .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .brand-name {
     font-family: 'Fraunces', serif;
     font-size: 1rem; font-weight: 600;
     color: var(--text); letter-spacing: -0.01em; line-height: 1;
+    white-space: nowrap;
   }
-  .brand-tagline { font-size: 0.68rem; color: var(--text-dim); line-height: 1; }
+  .brand-tagline { font-size: 0.68rem; color: var(--text-dim); line-height: 1; white-space: nowrap; }
 
-  nav { display: flex; gap: 0.25rem; }
+  nav { display: flex; gap: 0.25rem; flex-shrink: 0; }
   nav button {
     background: none; border: none; cursor: pointer;
     color: var(--text-dim); font-family: 'Inter', sans-serif;
     font-size: 0.82rem; font-weight: 500;
     padding: 0.35rem 0.75rem; border-radius: var(--radius-sm);
     transition: color 0.15s, background 0.15s;
+    white-space: nowrap;
   }
   nav button:hover { color: var(--text); background: var(--bg3); }
   nav button.active { color: var(--accent); background: var(--accent-dim); }
@@ -121,6 +124,8 @@
     font-size: 0.97rem;
     line-height: 1.8;
     white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .card {
@@ -411,11 +416,54 @@
   }
 
   /* ── Responsive ── */
-  @media (max-width: 520px) {
-    .section { padding: 1.75rem 1rem 3rem; }
-    nav button { padding: 0.3rem 0.5rem; font-size: 0.78rem; }
+
+  /* Tablet: header stays single-row but tighten nav */
+  @media (max-width: 640px) {
+    header { padding: 0 1rem; }
+    nav button { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+    .brand-tagline { display: none; }
+  }
+
+  /* Mobile: stack header into two rows (brand + nav) */
+  @media (max-width: 480px) {
+    header { padding: 0.6rem 1rem 0; }
+    .header-inner {
+      flex-direction: column;
+      align-items: stretch;
+      height: auto;
+      gap: 0;
+    }
+    .brand {
+      padding-bottom: 0.4rem;
+    }
+    nav {
+      border-top: 1px solid var(--border);
+      padding: 0.3rem 0;
+      justify-content: space-around;
+    }
+    nav button {
+      flex: 1;
+      text-align: center;
+      font-size: 0.74rem;
+      padding: 0.35rem 0.25rem;
+    }
+    .section { padding: 1.5rem 1rem 3rem; }
+    .day-title { font-size: 1.4rem; }
     .day-cell { width: 32px; height: 32px; font-size: 0.65rem; }
-    .day-title { font-size: 1.5rem; }
+    .day-grid { gap: 5px; }
+    .day-cell-tip { display: none; }   /* no hover on touch */
+    .task-card, .card, .sunday-card { padding: 1rem 1.1rem; }
+    .reflection-block { padding-top: 1.5rem; margin-top: 2rem; }
+    .day-nav-btn { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+  }
+
+  /* Very small (320px) */
+  @media (max-width: 359px) {
+    .brand-name { font-size: 0.88rem; }
+    nav button { font-size: 0.7rem; padding: 0.3rem 0.15rem; }
+    .day-cell { width: 28px; height: 28px; font-size: 0.6rem; }
+    .day-grid { gap: 4px; }
+    .section { padding: 1.25rem 0.85rem 2.5rem; }
   }
 </style>
 </head>
@@ -710,7 +758,7 @@ function reflectionHTML(dayNum, day, completed, savedReflection, teaser) {
     <textarea id="reflection-input" placeholder="What's landing for you today?"></textarea>`;
   }
 
-  html += `<br><button class="submit-btn" id="submit-btn" onclick="submitReflection(${dayNum})">
+  html += `<button class="submit-btn" id="submit-btn" onclick="submitReflection(${dayNum})">
     ${completed ? 'Update reflection' : 'Submit reflection →'}
   </button>`;
 
